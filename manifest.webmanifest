@@ -3,6 +3,7 @@
   "short_name": "Logo Book",
   "description": "A picture book of 60 car brand logos with English and Hindi names and a British voice that says each name.",
   "lang": "en",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

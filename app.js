@@ -85,6 +85,83 @@
     }
   }
 
+  /* ---------- installing the app ---------- */
+  var sheet = document.getElementById('sheet');
+  var sheetSteps = document.getElementById('sheetSteps');
+  var sheetHi = document.getElementById('sheetHi');
+  var sheetClose = document.getElementById('sheetClose');
+  var deferredPrompt = null;
+  var installed = false;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function refreshInstall() {
+    var show = !isStandalone() && !installed;
+    Array.prototype.forEach.call(document.querySelectorAll('.install'), function (b) { b.hidden = !show; });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();          /* keep Chrome's own banner away; the Install app button replaces it */
+    deferredPrompt = e;
+    refreshInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    installed = true;
+    refreshInstall();
+    say('Installed. Open it from your home screen.');
+  });
+
+  function openSheet() {
+    var steps, hi;
+    if (isIOS()) {
+      steps = ['Open this page in Safari.', 'Tap the Share button (the square with an arrow).', 'Scroll down and tap “Add to Home Screen”.', 'Tap Add. The book now opens like an app.'];
+      hi = 'Safari में शेयर बटन दबाएँ, फिर “होम स्क्रीन में जोड़ें” चुनें।';
+    } else if (/android/i.test(navigator.userAgent)) {
+      steps = ['Tap the ⋮ menu at the top right of Chrome.', 'Tap “Install app” or “Add to Home screen”.', 'Tap Install. The book now opens like an app.'];
+      hi = 'Chrome में ⋮ मेनू दबाएँ, फिर “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें।';
+    } else {
+      steps = ['Open your browser’s menu, or look for an install icon in the address bar.', 'Choose “Install app” or “Add to Home screen”.'];
+      hi = 'ब्राउज़र के मेनू में “ऐप इंस्टॉल करें” चुनें।';
+    }
+    sheetSteps.textContent = '';
+    steps.forEach(function (s) { sheetSteps.appendChild(h('li', null, s)); });
+    sheetHi.textContent = hi;
+    sheet.hidden = false;
+    sheetClose.focus();
+  }
+  function closeSheet() { sheet.hidden = true; }
+  sheetClose.addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+
+  function onInstall() {
+    if (deferredPrompt) {
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        p.prompt();
+        Promise.resolve(p.userChoice).then(function (c) {
+          if (c && c.outcome === 'accepted') installed = true;
+          refreshInstall();
+        });
+      } catch (err) { openSheet(); }
+      return;
+    }
+    openSheet();
+  }
+  function installBtn() {
+    var b = h('button', 'again install');
+    b.type = 'button';
+    b.innerHTML = '<span>Install app</span><small lang="hi">ऐप इंस्टॉल करें</small>';
+    b.hidden = isStandalone() || installed;
+    b.addEventListener('click', onInstall);
+    return b;
+  }
+
   /* ---------- building pages ---------- */
   function brandLeaf(b, i) {
     var leaf = h('section', 'leaf content');
@@ -127,7 +204,7 @@
     hi.lang = 'hi';
     var count = h('p', 'c-count', TOTAL + ' brands · ' + TOTAL + ' ब्रांड');
     count.lang = 'hi';
-    leaf.append(h('div'), h('h1', 'c-title', 'Car Brand Logos'), hi, count, h('p', 'c-hint', 'Tap the cover or Open to start'));
+    leaf.append(h('div'), h('h1', 'c-title', 'Car Brand Logos'), hi, count, h('p', 'c-hint', 'Tap the cover or Open to start'), installBtn());
     leaf.firstChild.outerHTML = EMBLEM;
     return leaf;
   }
@@ -281,6 +358,14 @@
 
   /* works offline and installs on the home screen */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    /* when an update takes over, reload once so the new files are used (the page number is kept in the address) */
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () { /* the book still works without it */ });
     });

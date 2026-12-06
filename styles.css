@@ -196,6 +196,16 @@ body{
   display:inline-flex; gap:.6em; align-items:center;
 }
 .again small{font-family:var(--deva); font-weight:600; opacity:.85}
+.install[hidden]{display:none}
+.book.wide .cover{
+  gap:calc(var(--u)*1.2);
+  padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*7) calc(var(--u)*11);
+}
+.book.wide .again{min-height:max(44px,calc(var(--u)*9.5))}
+.book.wide .c-note{margin-top:calc(var(--u)*1)}
+.book.wide .emblem{display:none}
+.book.wide .c-title{font-size:max(26px,calc(var(--u)*8))}
+.book.wide .c-hindi{font-size:max(20px,calc(var(--u)*6))}
 
 /* ---------- controls under the book ---------- */
 .bar{
@@ -221,6 +231,29 @@ button:focus-visible{outline:3px solid #3b8fd6; outline-offset:3px}
 @media (max-height:480px){
   .nav{min-height:44px}
   .nav small{display:none}
+}
+
+/* install how-to sheet */
+.sheet{
+  position:fixed; inset:0; z-index:20; display:grid; place-items:end center;
+  padding-top:16px;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:rgba(5,10,15,.62);
+}
+.sheet[hidden]{display:none}
+.sheet-card{
+  width:min(100%,440px); display:flex; flex-direction:column; gap:12px;
+  padding:20px; border-radius:20px; background:var(--paper); color:var(--ink);
+  box-shadow:0 20px 50px rgba(0,0,0,.5); user-select:text; -webkit-user-select:text;
+}
+.sheet-card h2{margin:0; font-family:var(--serif); font-size:1.4rem; line-height:1.2}
+.sheet-card ol{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:6px; font-size:1rem; line-height:1.45}
+.sheet-card p{margin:0; font-family:var(--deva); font-weight:600; color:var(--hindi); line-height:1.55}
+.close{
+  min-height:52px; border:0; border-radius:14px; background:var(--ink); color:var(--paper);
+  font-family:var(--ui); font-weight:600; font-size:17px; cursor:pointer; touch-action:manipulation;
 }
 
 .toast{

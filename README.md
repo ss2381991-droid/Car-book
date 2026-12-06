@@ -25,6 +25,8 @@ Open http://localhost:8000. Opening `index.html` by double-click also shows the 
 - **Android (Chrome):** open the address, tap the menu, then **Install app** (or **Add to Home screen**).
 - **iPhone (Safari):** open the address in Safari, tap the Share button, then **Add to Home Screen**. iPhone only allows this from Safari.
 
+The cover page also has an **Install app** button. On Android Chrome it opens the real install prompt. On iPhone and other browsers it shows the steps above. The button disappears once the app is installed.
+
 The icon then opens the book full screen like a normal app.
 
 ## Controls
