@@ -1,0 +1,288 @@
+/* Car Logo Book: a picture book of car brand logos.
+   Page 0 is the cover, pages 1..N are the brands (see brands.js), and page N+1 is the last page. */
+(function () {
+  'use strict';
+
+  var B = globalThis.BRANDS || [];
+  var TOTAL = B.length;
+  var LAST = TOTAL + 1;
+
+  var root = document.documentElement;
+  var stage = document.getElementById('stage');
+  var book = document.getElementById('book');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var nextMain = document.getElementById('nextMain');
+  var nextSub = document.getElementById('nextSub');
+  var counter = document.getElementById('counter');
+  var toast = document.getElementById('toast');
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canAnimate = typeof Element.prototype.animate === 'function';
+  var TURN_MS = 640;
+
+  var cur = 0;
+  var busy = false;
+
+  /* ---------- small helpers ---------- */
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var SPEAKER =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/>' +
+    '<path class="w1" d="M15.6 9.3a3.8 3.8 0 0 1 0 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path class="w2" d="M18.2 6.7a7.4 7.4 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '</svg>';
+  var EMBLEM =
+    '<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+    '<circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/>' +
+    '<circle cx="50" cy="50" r="9" fill="currentColor"/>' +
+    '<path d="M50 50V10M50 50L84.6 70M50 50L15.4 70" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>' +
+    '</svg>';
+
+  var toastTimer = null;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- voice ---------- */
+  var audio = new Audio();
+  audio.preload = 'auto';
+  var activeBtn = null;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* iOS 16.4+ only */ }
+
+  function clearPlaying() {
+    if (activeBtn) { activeBtn.classList.remove('playing'); activeBtn = null; }
+  }
+  function stopAudio() {
+    try { audio.pause(); } catch (e) { /* ignore */ }
+    clearPlaying();
+  }
+  audio.addEventListener('ended', clearPlaying);
+  audio.addEventListener('error', function () {
+    if (!audio.getAttribute('src')) return;
+    clearPlaying();
+    say('The sound could not be loaded. Check your connection and try again.');
+  });
+  function speak(b, btn) {
+    clearPlaying();
+    audio.src = b.audio;
+    activeBtn = btn;
+    btn.classList.add('playing');
+    var p = audio.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        clearPlaying();
+        say('Tap Listen again. Also check that your phone is not on silent.');
+      });
+    }
+  }
+
+  /* ---------- building pages ---------- */
+  function brandLeaf(b, i) {
+    var leaf = h('section', 'leaf content');
+    leaf.setAttribute('aria-label', 'Page ' + i + ' of ' + TOTAL + ': ' + b.en);
+
+    var plate = h('div', 'plate');
+    var avg = b.ar.reduce(function (a, x) { return a + x; }, 0) / b.ar.length;
+    if (b.logos.length > 1 && avg > 1.5) plate.classList.add('stack');
+    b.logos.forEach(function (src) {
+      var im = new Image();
+      im.src = src;
+      im.alt = b.en + ' logo';
+      im.decoding = 'async';
+      im.draggable = false;
+      plate.appendChild(im);
+    });
+
+    var names = h('div', 'names');
+    var hi = h('p', 'hi', b.hi);
+    hi.lang = 'hi';
+    names.append(h('h2', 'en', b.en), h('div', 'rule'), hi);
+
+    var btn = h('button', 'listen');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Pronounce ' + b.en);
+    btn.innerHTML = SPEAKER + '<span>Listen</span><small lang="hi">सुनें</small>';
+    btn.addEventListener('click', function () { speak(b, btn); });
+
+    var text = h('div', 'text');
+    text.append(names, btn);
+
+    leaf.append(h('div', 'head', 'Car Brand Logos'), plate, text, h('div', 'folio', '— ' + i + ' —'));
+    return leaf;
+  }
+
+  function coverLeaf() {
+    var leaf = h('section', 'leaf cover');
+    leaf.setAttribute('aria-label', 'Cover: Car Brand Logos');
+    var hi = h('p', 'c-hindi', 'कार ब्रांड लोगो');
+    hi.lang = 'hi';
+    var count = h('p', 'c-count', TOTAL + ' brands · ' + TOTAL + ' ब्रांड');
+    count.lang = 'hi';
+    leaf.append(h('div'), h('h1', 'c-title', 'Car Brand Logos'), hi, count, h('p', 'c-hint', 'Tap the cover or Open to start'));
+    leaf.firstChild.outerHTML = EMBLEM;
+    return leaf;
+  }
+
+  function endLeaf() {
+    var leaf = h('section', 'leaf cover');
+    leaf.setAttribute('aria-label', 'The end');
+    var hi = h('p', 'c-hindi', 'समाप्त');
+    hi.lang = 'hi';
+    var again = h('button', 'again');
+    again.type = 'button';
+    again.innerHTML = '<span>Read again</span><small lang="hi">फिर से पढ़ें</small>';
+    again.addEventListener('click', function () { go(0); });
+    leaf.append(h('div'), h('h2', 'c-title', 'The End'), hi, h('p', 'c-hint', 'That was all ' + TOTAL + ' brands.'), again,
+      h('p', 'c-note', 'Logos are trademarks of their respective owners.'));
+    leaf.firstChild.outerHTML = EMBLEM;
+    return leaf;
+  }
+
+  function makeLeaf(i) {
+    var leaf = i === 0 ? coverLeaf() : i === LAST ? endLeaf() : brandLeaf(B[i - 1], i);
+    leaf.appendChild(h('div', 'shade'));
+    return leaf;
+  }
+
+  /* ---------- turning pages ---------- */
+  function update(t) {
+    cur = t;
+    counter.textContent = t === 0 ? 'Cover' : t === LAST ? 'The end' : t + ' / ' + TOTAL;
+    prevBtn.disabled = t === 0;
+    nextBtn.disabled = t === LAST;
+    nextMain.textContent = t === 0 ? 'Open' : 'Next';
+    nextSub.textContent = t === 0 ? 'खोलें' : 'अगला';
+    try { history.replaceState(null, '', t === 0 ? location.pathname + location.search : '#' + t); } catch (e) { /* ignore */ }
+  }
+
+  function go(t) {
+    if (busy || t === cur || t < 0 || t > LAST) return;
+    stopAudio();
+    var from = book.querySelector('.leaf.current');
+    var to = makeLeaf(t);
+    var dir = t > cur ? 1 : -1;
+    var adjacent = Math.abs(t - cur) === 1;
+
+    if (!adjacent || reduceMotion || !canAnimate || !from) {
+      if (from) from.remove();
+      to.classList.add('current');
+      book.appendChild(to);
+      if (!reduceMotion && canAnimate) to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+      update(t);
+      return;
+    }
+
+    busy = true;
+    update(t);
+    var anims = [];
+    var fromShade = from.querySelector('.shade');
+    var toShade = to.querySelector('.shade');
+
+    if (dir > 0) {
+      /* the next page waits underneath while the current page swings away over the spine */
+      to.classList.add('under');
+      from.classList.add('top');
+      book.insertBefore(to, from);
+      anims.push(from.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-100deg)' }],
+        { duration: TURN_MS, easing: 'cubic-bezier(.5,.05,.7,.45)', fill: 'forwards' }));
+      anims.push(fromShade.animate([{ opacity: 0 }, { opacity: .7 }], { duration: TURN_MS, easing: 'ease-in', fill: 'forwards' }));
+      anims.push(toShade.animate([{ opacity: .5 }, { opacity: 0 }], { duration: TURN_MS, easing: 'ease-out', fill: 'forwards' }));
+      anims[0].onfinish = function () {
+        anims.forEach(function (a) { a.cancel(); });
+        from.remove();
+        to.classList.remove('under');
+        to.classList.add('current');
+        busy = false;
+      };
+    } else {
+      /* the earlier page swings back down over the current one */
+      to.classList.add('top');
+      to.style.transform = 'rotateY(-100deg)';
+      book.appendChild(to);
+      anims.push(to.animate([{ transform: 'rotateY(-100deg)' }, { transform: 'rotateY(0deg)' }],
+        { duration: TURN_MS, easing: 'cubic-bezier(.3,.55,.5,.95)', fill: 'forwards' }));
+      anims.push(toShade.animate([{ opacity: .7 }, { opacity: 0 }], { duration: TURN_MS, easing: 'ease-out', fill: 'forwards' }));
+      anims.push(fromShade.animate([{ opacity: 0 }, { opacity: .5 }], { duration: TURN_MS, easing: 'ease-in', fill: 'forwards' }));
+      anims[0].onfinish = function () {
+        anims.forEach(function (a) { a.cancel(); });
+        to.style.transform = '';
+        from.remove();
+        to.classList.remove('top');
+        to.classList.add('current');
+        busy = false;
+      };
+    }
+  }
+
+  /* ---------- sizing: the book fills the screen but keeps a page-like shape ---------- */
+  function fit() {
+    var r = stage.getBoundingClientRect();
+    var aw = Math.max(200, r.width - 14);
+    var ah = Math.max(240, r.height - 14);
+    var w, hh;
+    if (aw > ah * 1.25) {
+      hh = Math.min(ah, 720);
+      w = Math.min(aw, hh * 1.7, 980);
+    } else {
+      w = Math.min(aw, 520);
+      hh = Math.min(ah, w * 1.6);
+    }
+    w = Math.round(w);
+    hh = Math.round(hh);
+    var u = Math.min(w / 100, hh / 62);
+    root.style.setProperty('--w', w + 'px');
+    root.style.setProperty('--h', hh + 'px');
+    root.style.setProperty('--u', u.toFixed(3) + 'px');
+    book.classList.toggle('wide', w / hh > 1.25);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  window.addEventListener('resize', fit);
+  fit();
+
+  /* ---------- input ---------- */
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+
+  var sx = null, sy = null;
+  book.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('button')) { sx = null; return; }
+    sx = e.clientX; sy = e.clientY;
+  });
+  book.addEventListener('pointerup', function (e) {
+    if (sx == null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
+    else if (cur === 0 && Math.abs(dx) < 10 && Math.abs(dy) < 10) go(1);
+  });
+  book.addEventListener('pointercancel', function () { sx = null; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopAudio(); });
+
+  /* ---------- start ---------- */
+  var n = parseInt((location.hash || '').replace('#', ''), 10);
+  var start = Number.isInteger(n) && n >= 0 && n <= LAST ? n : 0;
+  var first = makeLeaf(start);
+  first.classList.add('current');
+  book.appendChild(first);
+  update(start);
+
+  /* works offline and installs on the home screen */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* the book still works without it */ });
+    });
+  }
+})();
