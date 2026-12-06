@@ -216,7 +216,7 @@
     hi.lang = 'hi';
     var again = h('button', 'again');
     again.type = 'button';
-    again.innerHTML = '<span>Read again</span><small lang="hi">फिर से पढ़ें</small>';
+    again.innerHTML = '<span>Back to cover</span><small lang="hi">कवर पर जाएँ</small>';
     again.addEventListener('click', function () { go(0); });
     leaf.append(h('div'), h('h2', 'c-title', 'The End'), hi, h('p', 'c-hint', 'That was all ' + TOTAL + ' brands.'), again,
       h('p', 'c-note', 'Logos are trademarks of their respective owners.'));
@@ -235,9 +235,11 @@
     cur = t;
     counter.textContent = t === 0 ? 'Cover' : t === LAST ? 'The end' : t + ' / ' + TOTAL;
     prevBtn.disabled = t === 0;
-    nextBtn.disabled = t === LAST;
-    nextMain.textContent = t === 0 ? 'Open' : 'Next';
-    nextSub.textContent = t === 0 ? 'खोलें' : 'अगला';
+    /* on the last page the right-hand button takes you straight back to the front cover */
+    nextBtn.disabled = false;
+    nextMain.textContent = t === 0 ? 'Open' : t === LAST ? 'Back to cover' : 'Next';
+    nextSub.textContent = t === 0 ? 'खोलें' : t === LAST ? 'कवर पर जाएँ' : 'अगला';
+    nextBtn.setAttribute('aria-label', t === 0 ? 'Open the book' : t === LAST ? 'Back to the front cover' : 'Next page');
     try { history.replaceState(null, '', t === 0 ? location.pathname + location.search : '#' + t); } catch (e) { /* ignore */ }
   }
 
@@ -327,7 +329,7 @@
 
   /* ---------- input ---------- */
   prevBtn.addEventListener('click', function () { go(cur - 1); });
-  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  nextBtn.addEventListener('click', function () { go(cur === LAST ? 0 : cur + 1); });
 
   var sx = null, sy = null;
   book.addEventListener('pointerdown', function (e) {

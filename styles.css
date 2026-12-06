@@ -209,20 +209,20 @@ body{
 
 /* ---------- controls under the book ---------- */
 .bar{
-  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px;
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr); align-items:center; gap:12px;
   width:min(100%, max(var(--w), 320px)); margin:0 auto;
 }
 .nav{
-  min-height:56px; padding:0 12px; border-radius:16px;
+  min-height:56px; padding:0 8px; border-radius:16px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-  font-family:var(--ui); font-weight:600; font-size:17px; line-height:1.15;
+  font-family:var(--ui); font-weight:600; font-size:16px; line-height:1.15;
   cursor:pointer; touch-action:manipulation;
 }
 .nav small{font-family:var(--deva); font-weight:500; font-size:13px; opacity:.8}
 .nav.primary{background:var(--nav-bg); color:var(--nav-fg); border:1px solid var(--nav-bg)}
 .nav.ghost{background:transparent; color:var(--desk-fg); border:1px solid var(--nav-ghost-border)}
 .nav:disabled{opacity:.32; cursor:default}
-.counter{min-width:5.5em; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; opacity:.85}
+.counter{min-width:4.4em; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; opacity:.85}
 @media (hover:hover){
   .listen:not(.playing):hover,.again:hover{filter:brightness(1.18)}
   .nav:not(:disabled):hover{filter:brightness(1.1)}

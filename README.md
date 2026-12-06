@@ -33,6 +33,7 @@ The icon then opens the book full screen like a normal app.
 
 - **Next / Previous** buttons, a swipe left or right, or the arrow keys turn the page.
 - Tap the cover to open the book.
+- On the last page, **Back to cover** (the right-hand button, or the button on the page) jumps straight to the front cover.
 - **Listen** on each page plays that brand's name. If there is no sound on an iPhone, check that the side switch is not on silent.
 - A page number in the address (for example `#13`) opens that page directly.
 
