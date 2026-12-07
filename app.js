@@ -72,6 +72,7 @@
     say('The sound could not be loaded. Check your connection and try again.');
   });
   function speak(b, btn) {
+    if (!b.audio) return;
     clearPlaying();
     audio.src = b.audio;
     activeBtn = btn;
@@ -245,6 +246,10 @@
     var plate = h('div', 'plate');
     var avg = b.ar.reduce(function (a, x) { return a + x; }, 0) / b.ar.length;
     if (b.logos.length > 1 && avg > 1.5) plate.classList.add('stack');
+    if (!b.logos.length) {
+      plate.classList.add('nologo');
+      plate.append(h('p', 'soon', 'Logo coming soon'));
+    }
     b.logos.forEach(function (src) {
       var im = new Image();
       im.src = src;
@@ -257,13 +262,25 @@
     var names = h('div', 'names');
     var hi = h('p', 'hi', b.hi);
     hi.lang = 'hi';
-    names.append(h('h2', 'en', b.en), h('div', 'rule'), hi);
+    var facts = h('div', 'facts');
+    var f1 = h('p', 'f-en', 'Founded ' + b.year + ' · ' + b.country);
+    var f2 = h('p', 'f-hi', 'स्थापना ' + b.year + ' · ' + b.countryHi);
+    f2.lang = 'hi';
+    facts.append(f1, f2);
+    names.append(h('h2', 'en', b.en), h('div', 'rule'), hi, facts);
 
     var btn = h('button', 'listen');
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Pronounce ' + b.en);
     btn.innerHTML = SPEAKER + '<span>Listen</span><small lang="hi">सुनें</small>';
-    btn.addEventListener('click', function () { speak(b, btn); });
+    if (b.audio) {
+      btn.addEventListener('click', function () { speak(b, btn); });
+    } else {
+      btn.disabled = true;
+      btn.classList.add('nosound');
+      btn.setAttribute('aria-label', 'Voice for ' + b.en + ' is coming soon');
+      btn.innerHTML = SPEAKER + '<span>Voice soon</span><small lang="hi">जल्द</small>';
+    }
 
     var text = h('div', 'text');
     text.append(names, btn);
