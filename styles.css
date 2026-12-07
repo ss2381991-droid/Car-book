@@ -97,6 +97,16 @@ body{
   font-family:var(--ui); font-weight:600; text-transform:uppercase; letter-spacing:.22em;
   font-size:max(10px,calc(var(--u)*2.5)); color:var(--muted); line-height:1;
 }
+/* home: jumps to the front cover; sits beside the star */
+.tools{display:flex; align-items:center; flex:none; margin:-14px -10px -14px 0}
+.tools .star{margin:0}
+.home{
+  flex:none; width:44px; height:44px; margin:0;
+  display:grid; place-items:center; border:0; border-radius:50%; background:transparent;
+  color:var(--muted); cursor:pointer; touch-action:manipulation;
+}
+.home svg{width:26px; height:26px}
+.home:active{color:var(--ink)}
 /* star: puts the page at the front of the book */
 .star{
   flex:none; width:44px; height:44px; margin:-14px -10px -14px 0;

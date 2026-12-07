@@ -35,6 +35,7 @@ The icon then opens the book full screen like a normal app.
 - Tap the cover to open the book.
 - **Star** (top right of each page) marks a favourite. Starred pages move to the front of the book in the order you starred them, the other pages follow in their usual order, and every page number updates. Tap the star again to take a page out of the favourites; it goes back to its usual place.
 - Your stars and their order are saved on the phone (in the browser's local storage), so they are still there after you close the app. They are per phone and per browser. On an iPhone, the app installed on the home screen keeps its own list, separate from Safari.
+- The small house icon at the top right of every page jumps straight to the front cover.
 - On the last page, **Back to cover** (the right-hand button, or the button on the page) jumps straight to the front cover.
 - **Listen** on each page plays that brand's name. If there is no sound on an iPhone, check that the side switch is not on silent.
 - A page number in the address (for example `#13`) opens that page directly.
@@ -43,7 +44,7 @@ The icon then opens the book full screen like a normal app.
 
 - `brands.js` lists every page: English name (`en`), Hindi name (`hi`), logo files, and the voice clip.
 - Logos are in `assets/logos/` and voice clips in `assets/audio/` (one short mp3 per brand, numbered like the pages).
-- Each brand in `brands.js` has `year`, `country`, `countryHi` and `flags` (flag files are in `assets/flags/`, from the MIT-licensed flag-icons set) (shown on its page). Pages 61 to 147 have `"audio": null` until their voice clip is added; their Listen button then shows "Voice soon". To add a clip, save it as `assets/audio/NN.mp3`, set `"audio"` for that brand in `brands.js`, and bump `VERSION` in `sw.js`.
+- Each brand in `brands.js` has `year`, `country`, `countryHi` and `flags` (flag files are in `assets/flags/`, from the MIT-licensed flag-icons set) (shown on its page). All 147 pages have a voice clip. A brand with `"audio": null` shows a disabled "Voice soon" button instead. To add or replace a clip, save it as `assets/audio/NN.mp3`, set `"audio"` for that brand in `brands.js`, and bump `VERSION` in `sw.js`.
 - Logos are trademarks of their owners and are shown only to identify the brands. Pages 1 to 60 came from your PDF; pages 61 to 147 use the public car-logos-dataset (carlogos.org) plus four logos you supplied (Aptera, Maruti Suzuki, Neta, Seres).
 - To add or change a brand, edit `brands.js`, add its files, then change `VERSION` at the top of `sw.js` (for example `v1` to `v2`). Phones that already installed the app only fetch the new copy when that number changes.
 

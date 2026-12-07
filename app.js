@@ -31,6 +31,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  var HOME_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M3.5 11.2 12 4l8.5 7.2M6 9.8V20h4.2v-5.2h3.6V20H18V9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SPEAKER =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/>' +
@@ -304,8 +307,16 @@
       star.classList.remove('pop');
       if (isStar(b)) { void star.offsetWidth; star.classList.add('pop'); }
     });
+    var home = h('button', 'home');
+    home.type = 'button';
+    home.setAttribute('aria-label', 'Back to the front cover');
+    home.title = 'Front cover';
+    home.innerHTML = HOME_SVG;
+    home.addEventListener('click', function () { go(0); });
+    var tools = h('div', 'tools');
+    tools.append(home, star);
     var head = h('div', 'head');
-    head.append(h('span', null, 'Car Brand Logos'), star);
+    head.append(h('span', null, 'Car Brand Logos'), tools);
 
     leaf.append(head, plate, text, h('div', 'folio', '— ' + i + ' —'));
     return leaf;
