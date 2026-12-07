@@ -162,6 +162,81 @@
     return b;
   }
 
+  /* ---------- favourites: starred pages move to the front and are remembered ---------- */
+  var STORE_KEY = 'carLogoBook.favourites.v1';
+  var STAR_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+  var stars = [];        /* English names of the starred brands, in the order they were starred */
+  var seq = B.slice();   /* the brands in the order the pages are shown now */
+  var warnedStorage = false;
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var d = JSON.parse(raw);
+      var list = d && d.stars;
+      if (!Array.isArray(list)) return [];
+      var known = {}, seen = {};
+      B.forEach(function (b) { known[b.en] = true; });
+      return list.filter(function (n) {
+        if (typeof n !== 'string' || !known[n] || seen[n]) return false;
+        seen[n] = true;
+        return true;
+      });
+    } catch (e) { return []; }
+  }
+  function saveStars() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, stars: stars }));
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { /* optional */ });
+      return true;
+    } catch (e) { return false; }
+  }
+  function rebuildSeq() {
+    var byName = {};
+    B.forEach(function (b) { byName[b.en] = b; });
+    var front = stars.map(function (n) { return byName[n]; });
+    var rest = B.filter(function (b) { return stars.indexOf(b.en) === -1; });
+    seq = front.concat(rest);
+  }
+  function isStar(b) { return stars.indexOf(b.en) !== -1; }
+  function posOf(b) { return seq.indexOf(b) + 1; }
+  stars = loadStars();
+  rebuildSeq();
+
+  function paintStar(btn, b) {
+    var on = isStar(b);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + b.en + (on ? ' from favourites' : ' to favourites'));
+  }
+  function refreshLeaf(leaf, b, p) {
+    if (!leaf) return;
+    leaf.setAttribute('aria-label', 'Page ' + p + ' of ' + TOTAL + ': ' + b.en);
+    var f = leaf.querySelector('.folio');
+    if (f) f.textContent = '— ' + p + ' —';
+    var s = leaf.querySelector('.star');
+    if (s) paintStar(s, b);
+  }
+  function toggleStar(b) {
+    if (busy) return;
+    var was = isStar(b);
+    if (was) stars = stars.filter(function (n) { return n !== b.en; });
+    else stars.push(b.en);
+    rebuildSeq();
+    var saved = saveStars();
+    var p = posOf(b);
+    update(p);
+    refreshLeaf(book.querySelector('.leaf.current'), b, p);
+    var msg = was ? b.en + ' is back at page ' + p : '★ ' + b.en + ' moved to page ' + p;
+    if (!saved && !warnedStorage) {
+      warnedStorage = true;
+      msg = 'This browser cannot save favourites, so they will be lost when you close the page.';
+    }
+    say(msg);
+  }
+
   /* ---------- building pages ---------- */
   function brandLeaf(b, i) {
     var leaf = h('section', 'leaf content');
@@ -193,7 +268,19 @@
     var text = h('div', 'text');
     text.append(names, btn);
 
-    leaf.append(h('div', 'head', 'Car Brand Logos'), plate, text, h('div', 'folio', '— ' + i + ' —'));
+    var star = h('button', 'star');
+    star.type = 'button';
+    star.innerHTML = STAR_SVG;
+    paintStar(star, b);
+    star.addEventListener('click', function () {
+      toggleStar(b);
+      star.classList.remove('pop');
+      if (isStar(b)) { void star.offsetWidth; star.classList.add('pop'); }
+    });
+    var head = h('div', 'head');
+    head.append(h('span', null, 'Car Brand Logos'), star);
+
+    leaf.append(head, plate, text, h('div', 'folio', '— ' + i + ' —'));
     return leaf;
   }
 
@@ -204,7 +291,11 @@
     hi.lang = 'hi';
     var count = h('p', 'c-count', TOTAL + ' brands · ' + TOTAL + ' ब्रांड');
     count.lang = 'hi';
-    leaf.append(h('div'), h('h1', 'c-title', 'Car Brand Logos'), hi, count, h('p', 'c-hint', 'Tap the cover or Open to start'), installBtn());
+    var favLine = stars.length
+      ? '★ ' + stars.length + (stars.length === 1 ? ' favourite' : ' favourites') + ' at the front'
+      : 'Star a page to move it to the front';
+    leaf.append(h('div'), h('h1', 'c-title', 'Car Brand Logos'), hi, count, h('p', 'c-hint', 'Tap the cover or Open to start'),
+      h('p', 'c-hint', favLine), installBtn());
     leaf.firstChild.outerHTML = EMBLEM;
     return leaf;
   }
@@ -225,7 +316,7 @@
   }
 
   function makeLeaf(i) {
-    var leaf = i === 0 ? coverLeaf() : i === LAST ? endLeaf() : brandLeaf(B[i - 1], i);
+    var leaf = i === 0 ? coverLeaf() : i === LAST ? endLeaf() : brandLeaf(seq[i - 1], i);
     leaf.appendChild(h('div', 'shade'));
     return leaf;
   }
