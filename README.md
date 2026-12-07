@@ -43,7 +43,7 @@ The icon then opens the book full screen like a normal app.
 
 - `brands.js` lists every page: English name (`en`), Hindi name (`hi`), logo files, and the voice clip.
 - Logos are in `assets/logos/` and voice clips in `assets/audio/` (one short mp3 per brand, numbered like the pages).
-- Each brand in `brands.js` has `year`, `country` and `countryHi` (shown on its page). Pages 61 to 147 have `"audio": null` until their voice clip is added; their Listen button then shows "Voice soon". To add a clip, save it as `assets/audio/NN.mp3`, set `"audio"` for that brand in `brands.js`, and bump `VERSION` in `sw.js`.
+- Each brand in `brands.js` has `year`, `country`, `countryHi` and `flags` (flag files are in `assets/flags/`, from the MIT-licensed flag-icons set) (shown on its page). Pages 61 to 147 have `"audio": null` until their voice clip is added; their Listen button then shows "Voice soon". To add a clip, save it as `assets/audio/NN.mp3`, set `"audio"` for that brand in `brands.js`, and bump `VERSION` in `sw.js`.
 - Logos are trademarks of their owners and are shown only to identify the brands. Pages 1 to 60 came from your PDF; pages 61 to 147 use the public car-logos-dataset (carlogos.org) plus four logos you supplied (Aptera, Maruti Suzuki, Neta, Seres).
 - To add or change a brand, edit `brands.js`, add its files, then change `VERSION` at the top of `sw.js` (for example `v1` to `v2`). Phones that already installed the app only fetch the new copy when that number changes.
 

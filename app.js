@@ -263,7 +263,17 @@
     var hi = h('p', 'hi', b.hi);
     hi.lang = 'hi';
     var facts = h('div', 'facts');
-    var f1 = h('p', 'f-en', 'Founded ' + b.year + ' · ' + b.country);
+    var f1 = h('p', 'f-en');
+    f1.append('Founded ' + b.year + ' · ');
+    (b.flags || []).forEach(function (code) {
+      var fl = new Image();
+      fl.src = 'assets/flags/' + code + '.svg';
+      fl.alt = '';
+      fl.className = 'flag';
+      fl.draggable = false;
+      f1.appendChild(fl);
+    });
+    f1.append(b.country);
     var f2 = h('p', 'f-hi', 'स्थापना ' + b.year + ' · ' + b.countryHi);
     f2.lang = 'hi';
     facts.append(f1, f2);
