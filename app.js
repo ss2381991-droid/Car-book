@@ -74,10 +74,12 @@
     clearPlaying();
     say('The sound could not be loaded. Check your connection and try again.');
   });
-  function speak(b, btn) {
-    if (!b.audio) return;
+  function speak(b, btn, key) {
+    key = key || 'audio';
+    if (!b[key]) return;
+    if (btn === activeBtn && !audio.paused) { stopAudio(); return; }   /* tap again to stop */
     clearPlaying();
-    audio.src = b.audio;
+    audio.src = b[key];
     activeBtn = btn;
     btn.classList.add('playing');
     var p = audio.play();
@@ -282,21 +284,26 @@
     facts.append(f1, f2);
     names.append(h('h2', 'en', b.en), h('div', 'rule'), hi, facts);
 
-    var btn = h('button', 'listen');
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Pronounce ' + b.en);
-    btn.innerHTML = SPEAKER + '<span>Listen</span><small lang="hi">सुनें</small>';
-    if (b.audio) {
-      btn.addEventListener('click', function () { speak(b, btn); });
-    } else {
-      btn.disabled = true;
-      btn.classList.add('nosound');
-      btn.setAttribute('aria-label', 'Voice for ' + b.en + ' is coming soon');
-      btn.innerHTML = SPEAKER + '<span>Voice soon</span><small lang="hi">जल्द</small>';
+    function voiceBtn(key, label, cls) {
+      var v = h('button', 'listen' + (cls ? ' ' + cls : ''));
+      v.type = 'button';
+      if (b[key]) {
+        v.setAttribute('aria-label', 'Pronounce ' + b.en + ' in ' + label + ' English');
+        v.innerHTML = SPEAKER + '<span><i class="lead">Listen · </i>' + label + '</span><small lang="hi">सुनें</small>';
+        v.addEventListener('click', function () { speak(b, v, key); });
+      } else {
+        v.disabled = true;
+        v.classList.add('nosound');
+        v.setAttribute('aria-label', label + ' voice for ' + b.en + ' is coming soon');
+        v.innerHTML = SPEAKER + '<span>' + label + '<i class="lead"> voice</i><i class="lead"> soon</i></span><small lang="hi">जल्द</small>';
+      }
+      return v;
     }
+    var voices = h('div', 'voices');
+    voices.append(voiceBtn('audio', 'UK'), voiceBtn('audioIn', 'India', 'alt'));
 
     var text = h('div', 'text');
-    text.append(names, btn);
+    text.append(names, voices);
 
     var star = h('button', 'star');
     star.type = 'button';

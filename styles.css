@@ -164,6 +164,9 @@ body{
 .f-hi{font-family:var(--deva); font-weight:600; font-size:max(14px,calc(var(--u)*3.8))}
 .plate.nologo{align-items:center; justify-content:center}
 .soon{margin:0; font-family:var(--serif); font-style:italic; color:var(--muted); font-size:max(16px,calc(var(--u)*5)); text-align:center}
+.voices{align-self:stretch; display:flex; flex-direction:column; align-items:center; gap:calc(var(--u)*2)}
+.listen.alt{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink); min-height:max(44px,calc(var(--u)*11))}
+.listen.alt.playing{background:var(--hindi); color:var(--paper); box-shadow:none}
 .listen{white-space:nowrap}
 .listen:disabled{opacity:.45; cursor:default}
 .listen svg{width:1.5em; height:1.5em; flex:none}
@@ -194,6 +197,15 @@ body{
 .book.wide .f-en,.book.wide .f-hi{font-size:max(12px,calc(var(--u)*3))}
 .book.wide .facts{margin-top:0}
 .book.wide .rule{margin:calc(var(--u)*.4) 0}
+.book.wide .voices{flex-direction:row; justify-content:center; flex-wrap:nowrap; gap:0}
+.book.wide .voices .listen{min-height:max(38px,calc(var(--u)*8.5)); min-width:0}
+.book.wide .voices .listen:first-child{border-radius:999px 0 0 999px}
+.book.wide .voices .listen.alt{border-radius:0 999px 999px 0; margin-left:-2px}
+.book.wide .listen{padding:0 calc(var(--u)*3.2); gap:.4em; font-size:max(13px,calc(var(--u)*3.2))}
+.book.wide .listen .lead{display:none}
+.book.wide .listen svg{width:1.25em; height:1.25em}
+.lead{font-style:normal}
+.book.wide .listen small{display:none}
 .book.wide .listen{min-height:max(44px,calc(var(--u)*9.5)); font-size:max(15px,calc(var(--u)*3.4))}
 .book.wide .content{padding:calc(var(--u)*4.5) calc(var(--u)*6) calc(var(--u)*3) calc(var(--u)*9)}
 

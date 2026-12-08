@@ -1,6 +1,6 @@
 /* Service worker: saves every page, logo and voice clip on the phone so the book works offline.
    When you change any file, change VERSION below so phones pick up the new copy. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'car-logo-book-' + VERSION;
 
 importScripts('brands.js'); // defines globalThis.BRANDS
@@ -14,7 +14,8 @@ const MEDIA = [];
 (self.BRANDS || []).forEach(function (b) {
   b.logos.forEach(function (l) { MEDIA.push(l); });
   (b.flags || []).forEach(function (c) { var f = 'assets/flags/' + c + '.svg'; if (MEDIA.indexOf(f) < 0) MEDIA.push(f); });
-  if (b.audio) MEDIA.push(b.audio); // clips not recorded yet are skipped
+  if (b.audio) MEDIA.push(b.audio);
+  if (b.audioIn) MEDIA.push(b.audioIn); // clips not recorded yet are skipped
 });
 
 self.addEventListener('install', function (event) {

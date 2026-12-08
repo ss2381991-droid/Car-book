@@ -35,6 +35,7 @@ The icon then opens the book full screen like a normal app.
 - Tap the cover to open the book.
 - **Star** (top right of each page) marks a favourite. Starred pages move to the front of the book in the order you starred them, the other pages follow in their usual order, and every page number updates. Tap the star again to take a page out of the favourites; it goes back to its usual place.
 - Your stars and their order are saved on the phone (in the browser's local storage), so they are still there after you close the app. They are per phone and per browser. On an iPhone, the app installed on the home screen keeps its own list, separate from Safari.
+- Every page has two voice buttons: **UK** (clips in `assets/audio/`) and **India** (clips in `assets/audio-in/`, field `audioIn` in `brands.js`; the button stays greyed out until a clip is added). Tap a playing button again to stop it.
 - The small house icon at the top right of every page jumps straight to the front cover.
 - On the last page, **Back to cover** (the right-hand button, or the button on the page) jumps straight to the front cover.
 - **Listen** on each page plays that brand's name. If there is no sound on an iPhone, check that the side switch is not on silent.
