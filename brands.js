@@ -49,7 +49,7 @@ globalThis.BRANDS = [
    1.0
   ],
   "audio": "assets/audio/03.mp3",
-  "year": 1926,
+  "year": 1886,
   "country": "Germany",
   "countryHi": "जर्मनी",
   "flags": [
@@ -106,7 +106,7 @@ globalThis.BRANDS = [
    1.29
   ],
   "audio": "assets/audio/06.mp3",
-  "year": 1948,
+  "year": 1946,
   "country": "Japan",
   "countryHi": "जापान",
   "flags": [
@@ -338,7 +338,7 @@ globalThis.BRANDS = [
    1.78
   ],
   "audio": "assets/audio/18.mp3",
-  "year": 1916,
+  "year": 1934,
   "country": "Japan",
   "countryHi": "जापान",
   "flags": [
@@ -528,7 +528,7 @@ globalThis.BRANDS = [
    1.0
   ],
   "audio": "assets/audio/28.mp3",
-  "year": 1904,
+  "year": 1998,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -568,7 +568,7 @@ globalThis.BRANDS = [
    1.02
   ],
   "audio": "assets/audio/30.mp3",
-  "year": 1922,
+  "year": 1935,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -627,7 +627,7 @@ globalThis.BRANDS = [
    1.66
   ],
   "audio": "assets/audio/33.mp3",
-  "year": 1963,
+  "year": 1985,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -646,7 +646,7 @@ globalThis.BRANDS = [
    1.79
   ],
   "audio": "assets/audio/34.mp3",
-  "year": 1909,
+  "year": 1998,
   "country": "France",
   "countryHi": "फ्रांस",
   "flags": [
@@ -684,7 +684,7 @@ globalThis.BRANDS = [
    1.0
   ],
   "audio": "assets/audio/36.mp3",
-  "year": 1996,
+  "year": 2017,
   "country": "Sweden",
   "countryHi": "स्वीडन",
   "flags": [
@@ -861,7 +861,7 @@ globalThis.BRANDS = [
    2.33
   ],
   "audio": "assets/audio/45.mp3",
-  "year": 1941,
+  "year": 1943,
   "country": "United States",
   "countryHi": "अमेरिका",
   "flags": [
@@ -977,7 +977,7 @@ globalThis.BRANDS = [
    0.99
   ],
   "audio": "assets/audio/51.mp3",
-  "year": 1895,
+  "year": 1896,
   "country": "Czech Republic",
   "countryHi": "चेक गणराज्य",
   "flags": [
@@ -1072,7 +1072,7 @@ globalThis.BRANDS = [
    1.78
   ],
   "audio": "assets/audio/56.mp3",
-  "year": 1907,
+  "year": 1951,
   "country": "Japan",
   "countryHi": "जापान",
   "flags": [
@@ -1243,7 +1243,7 @@ globalThis.BRANDS = [
    1.677
   ],
   "audio": "assets/audio/65.mp3",
-  "year": 2005,
+  "year": 2006,
   "country": "United States",
   "countryHi": "अमेरिका",
   "flags": [
@@ -1262,7 +1262,7 @@ globalThis.BRANDS = [
    0.708
   ],
   "audio": "assets/audio/66.mp3",
-  "year": 1905,
+  "year": 1991,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -1300,7 +1300,7 @@ globalThis.BRANDS = [
    3.172
   ],
   "audio": "assets/audio/68.mp3",
-  "year": 2010,
+  "year": 1958,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -1433,7 +1433,7 @@ globalThis.BRANDS = [
    3.064
   ],
   "audio": "assets/audio/75.mp3",
-  "year": 1996,
+  "year": 1862,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -1471,7 +1471,7 @@ globalThis.BRANDS = [
    1.519
   ],
   "audio": "assets/audio/77.mp3",
-  "year": 1972,
+  "year": 1937,
   "country": "South Korea",
   "countryHi": "दक्षिण कोरिया",
   "flags": [
@@ -1680,7 +1680,7 @@ globalThis.BRANDS = [
    3.934
   ],
   "audio": "assets/audio/88.mp3",
-  "year": 1997,
+  "year": 1948,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -1889,7 +1889,7 @@ globalThis.BRANDS = [
    3.333
   ],
   "audio": "assets/audio/99.mp3",
-  "year": 2018,
+  "year": 2016,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -1984,7 +1984,7 @@ globalThis.BRANDS = [
    1.532
   ],
   "audio": "assets/audio/104.mp3",
-  "year": 2015,
+  "year": 2014,
   "country": "United States",
   "countryHi": "अमेरिका",
   "flags": [
@@ -2003,7 +2003,7 @@ globalThis.BRANDS = [
    4.444
   ],
   "audio": "assets/audio/105.mp3",
-  "year": 1954,
+  "year": 1953,
   "country": "South Korea",
   "countryHi": "दक्षिण कोरिया",
   "flags": [
@@ -2041,7 +2041,7 @@ globalThis.BRANDS = [
    2.241
   ],
   "audio": "assets/audio/107.mp3",
-  "year": 1966,
+  "year": 1973,
   "country": "Russia",
   "countryHi": "रूस",
   "flags": [
@@ -2136,7 +2136,7 @@ globalThis.BRANDS = [
    1.0
   ],
   "audio": "assets/audio/112.mp3",
-  "year": 1948,
+  "year": 1952,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -2252,7 +2252,7 @@ globalThis.BRANDS = [
    3.038
   ],
   "audio": "assets/audio/118.mp3",
-  "year": 1909,
+  "year": 1910,
   "country": "United Kingdom",
   "countryHi": "ब्रिटेन",
   "flags": [
@@ -2271,7 +2271,7 @@ globalThis.BRANDS = [
    0.947
   ],
   "audio": "assets/audio/119.mp3",
-  "year": 2018,
+  "year": 2014,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -2480,7 +2480,7 @@ globalThis.BRANDS = [
    0.924
   ],
   "audio": "assets/audio/130.mp3",
-  "year": 2010,
+  "year": 2009,
   "country": "United States",
   "countryHi": "अमेरिका",
   "flags": [
@@ -2537,7 +2537,7 @@ globalThis.BRANDS = [
    0.814
   ],
   "audio": "assets/audio/133.mp3",
-  "year": 2007,
+  "year": 2006,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -2575,7 +2575,7 @@ globalThis.BRANDS = [
    0.81
   ],
   "audio": "assets/audio/135.mp3",
-  "year": 1984,
+  "year": 1955,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
@@ -2632,7 +2632,7 @@ globalThis.BRANDS = [
    1.778
   ],
   "audio": "assets/audio/138.mp3",
-  "year": 2016,
+  "year": 1986,
   "country": "China / United States",
   "countryHi": "चीन / अमेरिका",
   "flags": [
@@ -2652,7 +2652,7 @@ globalThis.BRANDS = [
    1.791
   ],
   "audio": "assets/audio/139.mp3",
-  "year": 1880,
+  "year": 1999,
   "country": "Netherlands",
   "countryHi": "नीदरलैंड",
   "flags": [
@@ -2728,7 +2728,7 @@ globalThis.BRANDS = [
    1.167
   ],
   "audio": "assets/audio/143.mp3",
-  "year": 1998,
+  "year": 1982,
   "country": "China",
   "countryHi": "चीन",
   "flags": [
